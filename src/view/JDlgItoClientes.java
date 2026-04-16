@@ -48,7 +48,7 @@ public class JDlgItoClientes extends javax.swing.JDialog {
     }
 
     public void desabilitar() {
-       jTxtCodigo.setEnabled(false);
+        jTxtCodigo.setEnabled(false);
         jCboTipoPessoa.setEnabled(false);
         jTxtNome.setEnabled(false);
         jFmtDataCadastro.setEnabled(false);
@@ -64,10 +64,10 @@ public class JDlgItoClientes extends javax.swing.JDialog {
         jFmtLimiteCredito.setEnabled(false);
         jChbAtivo.setEnabled(false);
         jBtnAlterar.setEnabled(true);
-        jBtnCancelar.setEnabled(false);
-        jBtnConfirmar.setEnabled(false);
-        jBtnPesquisar.setEnabled(true);
-        jBtnExcluir.setEnabled(true);
+        jBtnCancelar.setEnabled(true);
+        jBtnConfirmar.setEnabled(true);
+        jBtnPesquisar.setEnabled(false);
+        jBtnExcluir.setEnabled(false);
         jBtnIncluir.setEnabled(true);
     }
 
@@ -388,9 +388,10 @@ public class JDlgItoClientes extends javax.swing.JDialog {
                     .addComponent(jBtnAlterar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jBtnExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jBtnPesquisar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jBtnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jBtnIncluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jBtnConfirmar))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jBtnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jBtnConfirmar))
+                    .addComponent(jBtnIncluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -417,10 +418,29 @@ public class JDlgItoClientes extends javax.swing.JDialog {
 
     private void jBtnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnExcluirActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showConfirmDialog(null, "Confirmar Exclusão?",
-                "Selecione uma opção", JOptionPane.YES_NO_OPTION);
-    }//GEN-LAST:event_jBtnExcluirActionPerformed
+        if (JOptionPane.showConfirmDialog(
+                null,
+                "Confirmar Exclusão?",
+                "Selecione uma opção",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
 
+            jTxtCodigo.setText("");
+            jTxtNome.setText("");
+            jTxtEmail.setText("");
+            jTxtEstado.setText("");
+            jTxtCidade.setText("");
+            jTxtBairro.setText("");
+            jTxtLogradouro.setText("");
+            jTxtNumero.setText("");
+            jFmtDataCadastro.setValue(null);
+            jFmtCpf.setValue(null);
+            jFmtTelefone.setValue(null);
+            jFmtCep.setValue(null);
+            jFmtLimiteCredito.setValue(null);
+            jCboTipoPessoa.setSelectedIndex(0);
+            jChbAtivo.setSelected(false);
+    }//GEN-LAST:event_jBtnExcluirActionPerformed
+    } 
     private void jBtnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnConfirmarActionPerformed
         // TODO add your handling code here:
         desabilitar();

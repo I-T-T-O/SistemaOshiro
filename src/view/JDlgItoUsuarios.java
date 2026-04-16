@@ -4,6 +4,7 @@
  */
 package view;
 
+import javax.swing.ButtonGroup;
 import javax.swing.JOptionPane;
 
 /**
@@ -15,11 +16,15 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
     /**
      * Creates new form JDlgItoUsuarios
      */
-      public JDlgItoUsuarios(java.awt.Frame parent, boolean modal) {
+    public JDlgItoUsuarios(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         setTitle("Cadastro de Usuários");
-        setLocationRelativeTo(null); 
+        setLocationRelativeTo(null);
+
+    grupoNivel.add(jRdbAdministrador);
+    grupoNivel.add(jRdbFuncionario);
+    grupoNivel.add(jRdbGerente);
         desabilitar();
     }
 
@@ -29,7 +34,9 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
         jTxtApelido.setEnabled(valor);
         jFmtCpf.setEnabled(valor);
         jFmtDataNascimento.setEnabled(valor);
-        jCboNivel.setEnabled(valor);
+        jRdbAdministrador.setEnabled(valor);
+        jRdbFuncionario.setEnabled(valor);
+        jRdbGerente.setEnabled(valor);
         jPwdSenha.setEnabled(valor);
         jChbAtivo.setEnabled(valor);
         jBtnAlterar.setEnabled(!valor);
@@ -46,7 +53,9 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
         jTxtApelido.setEnabled(false);
         jFmtCpf.setEnabled(false);
         jFmtDataNascimento.setEnabled(false);
-        jCboNivel.setEnabled(false);
+        jRdbAdministrador.setEnabled(false);
+        jRdbFuncionario.setEnabled(false);
+        jRdbGerente.setEnabled(false);
         jPwdSenha.setEnabled(false);
         jChbAtivo.setEnabled(false);
         jBtnAlterar.setEnabled(true);
@@ -56,6 +65,7 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
         jBtnExcluir.setEnabled(false);
         jBtnIncluir.setEnabled(true);
     }
+    private ButtonGroup grupoNivel = new ButtonGroup();
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -66,6 +76,7 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup = new javax.swing.ButtonGroup();
         jTxtNome = new javax.swing.JTextField();
         jChbAtivo = new javax.swing.JCheckBox();
         jLabel3 = new javax.swing.JLabel();
@@ -82,11 +93,13 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
         jBtnPesquisar = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jCboNivel = new javax.swing.JComboBox<>();
         jTxtCodigo = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPwdSenha = new javax.swing.JPasswordField();
+        jRdbAdministrador = new javax.swing.JRadioButton();
+        jRdbGerente = new javax.swing.JRadioButton();
+        jRdbFuncionario = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -120,6 +133,12 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
             }
         });
 
+        try {
+            jFmtCpf.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("###.###.###-##")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+
         jBtnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/confirmar.png"))); // NOI18N
         jBtnConfirmar.setText("Confirmar");
         jBtnConfirmar.addActionListener(new java.awt.event.ActionListener() {
@@ -138,6 +157,11 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
             }
         });
 
+        try {
+            jFmtDataNascimento.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
         jFmtDataNascimento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jFmtDataNascimentoActionPerformed(evt);
@@ -156,8 +180,6 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
 
         jLabel1.setText("Codigo");
 
-        jCboNivel.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         jLabel7.setText("Senha");
 
         jLabel2.setText("Nome");
@@ -167,6 +189,12 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
                 jPwdSenhaActionPerformed(evt);
             }
         });
+
+        jRdbAdministrador.setText("Administrador");
+
+        jRdbGerente.setText("Gerente");
+
+        jRdbFuncionario.setText("Funcionário");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -199,9 +227,14 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
                                     .addGroup(layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel4)
-                                            .addComponent(jLabel6))
-                                        .addGap(0, 0, Short.MAX_VALUE))
-                                    .addComponent(jCboNivel, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                            .addComponent(jLabel6)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jRdbAdministrador)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jRdbGerente)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(jRdbFuncionario)))
+                                        .addGap(0, 0, Short.MAX_VALUE))))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel7)
                                 .addGap(0, 0, Short.MAX_VALUE)))
@@ -252,7 +285,9 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jFmtDataNascimento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jCboNivel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jRdbAdministrador)
+                    .addComponent(jRdbGerente)
+                    .addComponent(jRdbFuncionario))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -262,12 +297,11 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jBtnAlterar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jBtnExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBtnPesquisar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBtnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBtnIncluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBtnConfirmar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jBtnExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jBtnPesquisar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jBtnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jBtnIncluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jBtnConfirmar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(49, Short.MAX_VALUE))
         );
 
@@ -286,8 +320,21 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
 
     private void jBtnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnExcluirActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showConfirmDialog(null, "Confirmar Exclusão?",
-            "Selecione uma opção", JOptionPane.YES_NO_OPTION);
+        if (JOptionPane.showConfirmDialog(
+                null,
+                "Confirmar Exclusão?",
+                "Selecione uma opção",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+
+            jTxtCodigo.setText("");
+            jTxtNome.setText("");
+            jTxtApelido.setText("");
+            jFmtDataNascimento.setValue(null);
+            jFmtCpf.setValue(null);
+            grupoNivel.clearSelection();
+            jChbAtivo.setSelected(false);
+            jPwdSenha.setText("");
+        }
     }//GEN-LAST:event_jBtnExcluirActionPerformed
 
     private void jBtnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnConfirmarActionPerformed
@@ -356,13 +403,13 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup;
     private javax.swing.JButton jBtnAlterar;
     private javax.swing.JButton jBtnCancelar;
     private javax.swing.JButton jBtnConfirmar;
     private javax.swing.JButton jBtnExcluir;
     private javax.swing.JButton jBtnIncluir;
     private javax.swing.JButton jBtnPesquisar;
-    private javax.swing.JComboBox<String> jCboNivel;
     private javax.swing.JCheckBox jChbAtivo;
     private javax.swing.JFormattedTextField jFmtCpf;
     private javax.swing.JFormattedTextField jFmtDataNascimento;
@@ -374,6 +421,9 @@ public class JDlgItoUsuarios extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPasswordField jPwdSenha;
+    private javax.swing.JRadioButton jRdbAdministrador;
+    private javax.swing.JRadioButton jRdbFuncionario;
+    private javax.swing.JRadioButton jRdbGerente;
     private javax.swing.JTextField jTxtApelido;
     private javax.swing.JTextField jTxtCodigo;
     private javax.swing.JTextField jTxtNome;

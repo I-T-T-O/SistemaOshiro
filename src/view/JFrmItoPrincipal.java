@@ -74,18 +74,33 @@ public class JFrmItoPrincipal extends javax.swing.JFrame {
         jMnuVendedor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/cliente_1.png"))); // NOI18N
         jMnuVendedor.setMnemonic('v');
         jMnuVendedor.setText("Vendedor");
+        jMnuVendedor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuVendedorActionPerformed(evt);
+            }
+        });
         jMnuCadastros.add(jMnuVendedor);
 
         jMnuFornecedor.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMnuFornecedor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/produto.png"))); // NOI18N
         jMnuFornecedor.setMnemonic('f');
         jMnuFornecedor.setText("Fornecedor");
+        jMnuFornecedor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuFornecedorActionPerformed(evt);
+            }
+        });
         jMnuCadastros.add(jMnuFornecedor);
 
         jMnuProdutos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMnuProdutos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/produto_1.png"))); // NOI18N
         jMnuProdutos.setMnemonic('p');
         jMnuProdutos.setText("Produtos");
+        jMnuProdutos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuProdutosActionPerformed(evt);
+            }
+        });
         jMnuCadastros.add(jMnuProdutos);
         jMnuCadastros.add(jSeparator2);
 
@@ -108,11 +123,21 @@ public class JFrmItoPrincipal extends javax.swing.JFrame {
         jMnuVendas.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_V, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMnuVendas.setMnemonic('v');
         jMnuVendas.setText("Vendas");
+        jMnuVendas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuVendasActionPerformed(evt);
+            }
+        });
         jMnuMovimento.add(jMnuVendas);
 
         jMnuVendaProduto.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.ALT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMnuVendaProduto.setMnemonic('e');
         jMnuVendaProduto.setText("Venda_Produto");
+        jMnuVendaProduto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuVendaProdutoActionPerformed(evt);
+            }
+        });
         jMnuMovimento.add(jMnuVendaProduto);
 
         jMnuCompra.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
@@ -128,6 +153,11 @@ public class JFrmItoPrincipal extends javax.swing.JFrame {
         jMnuCompraProduto.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         jMnuCompraProduto.setMnemonic('o');
         jMnuCompraProduto.setText("Compra_Produto");
+        jMnuCompraProduto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMnuCompraProdutoActionPerformed(evt);
+            }
+        });
         jMnuMovimento.add(jMnuCompraProduto);
 
         jMenuBar1.add(jMnuMovimento);
@@ -163,6 +193,8 @@ public class JFrmItoPrincipal extends javax.swing.JFrame {
 
     private void jMnuCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuCompraActionPerformed
         // TODO add your handling code here:
+        JDlgItoMovimentoTeste jDlgItoMovimentoTeste = new JDlgItoMovimentoTeste(null, true);
+        jDlgItoMovimentoTeste.setVisible(true);
     }//GEN-LAST:event_jMnuCompraActionPerformed
 
     private void jMnuClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuClienteActionPerformed
@@ -170,6 +202,42 @@ public class JFrmItoPrincipal extends javax.swing.JFrame {
         JDlgItoClientes jDlgItoClientes = new JDlgItoClientes(null, true);
         jDlgItoClientes.setVisible(true);
     }//GEN-LAST:event_jMnuClienteActionPerformed
+
+    private void jMnuVendedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuVendedorActionPerformed
+        // TODO add your handling code here:
+        JDlgItoVendedor jDlgItoVendedor = new JDlgItoVendedor(null, true);
+        jDlgItoVendedor.setVisible(true);
+    }//GEN-LAST:event_jMnuVendedorActionPerformed
+
+    private void jMnuFornecedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuFornecedorActionPerformed
+        // TODO add your handling code here:
+        JDlgItoFornecedor jDlgItoFornecedor = new JDlgItoFornecedor(null, true);
+        jDlgItoFornecedor.setVisible(true);
+    }//GEN-LAST:event_jMnuFornecedorActionPerformed
+
+    private void jMnuProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuProdutosActionPerformed
+        // TODO add your handling code here:
+        JDlgItoProduto jDlgItoProduto = new JDlgItoProduto(null, true);
+        jDlgItoProduto.setVisible(true);
+    }//GEN-LAST:event_jMnuProdutosActionPerformed
+
+    private void jMnuVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuVendasActionPerformed
+        // TODO add your handling code here:
+        JDlgItoMovimentoTeste jDlgItoMovimentoTeste = new JDlgItoMovimentoTeste(null, true);
+        jDlgItoMovimentoTeste.setVisible(true);
+    }//GEN-LAST:event_jMnuVendasActionPerformed
+
+    private void jMnuVendaProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuVendaProdutoActionPerformed
+        // TODO add your handling code here:
+        JDlgItoMovimentoTeste jDlgItoMovimentoTeste = new JDlgItoMovimentoTeste(null, true);
+        jDlgItoMovimentoTeste.setVisible(true);
+    }//GEN-LAST:event_jMnuVendaProdutoActionPerformed
+
+    private void jMnuCompraProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMnuCompraProdutoActionPerformed
+        // TODO add your handling code here:
+        JDlgItoMovimentoTeste jDlgItoMovimentoTeste = new JDlgItoMovimentoTeste(null, true);
+        jDlgItoMovimentoTeste.setVisible(true);
+    }//GEN-LAST:event_jMnuCompraProdutoActionPerformed
 
     /**
      * @param args the command line arguments
